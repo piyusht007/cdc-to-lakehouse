@@ -1,0 +1,127 @@
+{
+  "schema": {
+    "type": "struct",
+    "name": "shop.public.orders.Envelope",
+    "optional": false,
+    "fields": [
+      {
+        "field": "before",
+        "type": "struct",
+        "optional": true,
+        "name": "shop.public.orders.Value",
+        "fields": [
+          {
+            "field": "id",
+            "type": "int64",
+            "optional": false
+          },
+          {
+            "field": "customer_id",
+            "type": "int64",
+            "optional": false
+          },
+          {
+            "field": "status",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "field": "amount",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "field": "updated_at",
+            "type": "int64",
+            "optional": false,
+            "name": "org.apache.kafka.connect.data.Timestamp"
+          }
+        ]
+      },
+      {
+        "field": "after",
+        "type": "struct",
+        "optional": true,
+        "name": "shop.public.orders.Value",
+        "fields": [
+          {
+            "field": "id",
+            "type": "int64",
+            "optional": false
+          },
+          {
+            "field": "customer_id",
+            "type": "int64",
+            "optional": false
+          },
+          {
+            "field": "status",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "field": "amount",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "field": "updated_at",
+            "type": "int64",
+            "optional": false,
+            "name": "org.apache.kafka.connect.data.Timestamp"
+          }
+        ]
+      },
+      {
+        "field": "source",
+        "type": "struct",
+        "optional": false,
+        "name": "io.debezium.connector.postgresql.Source",
+        "fields": []
+      },
+      {
+        "field": "op",
+        "type": "string",
+        "optional": false
+      },
+      {
+        "field": "ts_ms",
+        "type": "int64",
+        "optional": true
+      }
+    ]
+  },
+  "payload": {
+    "before": {
+      "id": 103,
+      "customer_id": 3,
+      "status": "NEW",
+      "amount": "120.00",
+      "updated_at": 1793990430000
+    },
+    "after": {
+      "id": 103,
+      "customer_id": 3,
+      "status": "PAID",
+      "amount": "120.00",
+      "updated_at": 1793990550000
+    },
+    "source": {
+      "version": "2.7.3.Final",
+      "connector": "postgresql",
+      "name": "shop",
+      "ts_ms": 1793990550000,
+      "snapshot": "false",
+      "db": "shop",
+      "sequence": "[\"2592\", \"2600\"]",
+      "schema": "public",
+      "table": "orders",
+      "txId": 650,
+      "lsn": 2600,
+      "xmin": null
+    },
+    "op": "u",
+    "ts_ms": 1793990550035,
+    "transaction": null
+  }
+}
