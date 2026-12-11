@@ -1,0 +1,2 @@
+# Seed / mutator script against the docker-compose Postgres
+psycopg[binary]>=3.1

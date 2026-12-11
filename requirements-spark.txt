@@ -1,0 +1,3 @@
+# Spark job (needs Java 11/17). Kafka + Delta jars are pulled by spark-submit --packages.
+pyspark==3.5.3
+delta-spark==3.2.1

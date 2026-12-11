@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cdc-to-lakehouse"
+version = "0.1.0"
+description = "Debezium -> Kafka -> Spark Structured Streaming -> Delta MERGE with watermarking and replay"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Piyush Tiwari" }]
+requires-python = ">=3.10"
+dependencies = ["deltalake>=1.0", "pyarrow>=15"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+spark = ["pyspark==3.5.3", "delta-spark==3.2.1"]
+docker = ["psycopg[binary]>=3.1"]
+
+[project.scripts]
+cdc-simulate = "cdc_lakehouse.simulate:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
