@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python-version: ["3.10", "3.11", "3.12"]
+        include:
+          - os: windows-latest
+            python-version: "3.12"
+    env:
+      # Offline path only: recorded Debezium events + delta-rs. No Docker, Java or credentials.
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+          pip install -e .
+
+      - name: Lint (ruff)
+        run: |
+          ruff check .
+          ruff format --check .
+
+      - name: Tests (pytest)
+        run: pytest -q
+
+      - name: Local simulation, then a replay from offset 0
+        shell: bash
+        run: |
+          python -m cdc_lakehouse.simulate --input tests/fixtures/topic_dump.jsonl --out _lake
+          python -m cdc_lakehouse.simulate --input tests/fixtures/topic_dump.jsonl --out _lake \
+            --app-id replay-1 --checkpoint _lake/_checkpoints/replay-1.json \
+            --starting-offset 0 --watermark-delay-ms 86400000
+
+      - name: Diagrams are up to date with their generator
+        if: runner.os == 'Linux'
+        run: |
+          python docs/diagrams/build_svgs.py
+          git diff --exit-code -- docs/diagrams
